@@ -1,0 +1,35 @@
+[project]
+name = "iflow-mcp_javiarmesto-workshop-mcp-server-directions-lab"
+version = "0.1.0"
+description = "MCP Server Workshop - Business Central Integration with STDIO transport"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.10.0",
+    "fastmcp>=2.10.1",
+    "httpx",
+    "anyio",
+    "uvicorn",
+    "pydantic",
+    "python-dotenv",
+    "authlib",
+    "starlette",
+    "click",
+    "typer",
+    "rich",
+]
+
+[project.scripts]
+workshop-mcp-server = "server_workshop:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src", "server_workshop.py"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src" = "src"
+"server_workshop.py" = "server_workshop.py"
+"data" = "data"
